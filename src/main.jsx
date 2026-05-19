@@ -70,6 +70,7 @@ const projects = [
 ]
 
 const techNotes = ['Java', 'Spring Boot', 'JWT', 'MongoDB', 'REST', 'React']
+const profileImages = ['/profile-1.jpg', '/profile-2.jpg', '/profile-3.jpg']
 
 function useActiveSection() {
   const [active, setActive] = useState('home')
@@ -149,6 +150,67 @@ function TypingLine() {
   )
 }
 
+function ProfileCarousel() {
+  const [active, setActive] = useState(0)
+  const [failedImages, setFailedImages] = useState([])
+  const visibleImages = profileImages.filter((image) => !failedImages.includes(image))
+
+  useEffect(() => {
+    if (visibleImages.length < 2) return undefined
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % visibleImages.length)
+    }, 3200)
+    return () => window.clearInterval(timer)
+  }, [visibleImages.length])
+
+  function markFailed(image) {
+    setFailedImages((current) => (current.includes(image) ? current : [...current, image]))
+    setActive(0)
+  }
+
+  return (
+    <div className="profile-card">
+      <div className="profile-image-frame">
+        {visibleImages.length > 0 ? (
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={visibleImages[active] || visibleImages[0]}
+              src={visibleImages[active] || visibleImages[0]}
+              alt="Bikash Sah"
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.55 }}
+              onError={() => markFailed(visibleImages[active])}
+            />
+          </AnimatePresence>
+        ) : (
+          <div className="profile-fallback">
+            <span>BS</span>
+          </div>
+        )}
+      </div>
+      <div className="profile-meta">
+        <div>
+          <strong>Bikash Sah</strong>
+          <span>Java Backend Developer</span>
+        </div>
+        <div className="profile-dots" aria-hidden="true">
+          {(visibleImages.length > 0 ? visibleImages : profileImages).map((image, index) => (
+            <button
+              key={image}
+              className={index === active ? 'active' : ''}
+              type="button"
+              onClick={() => setActive(index)}
+              aria-label={`Show profile image ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Hero() {
   return (
     <section id="home" className="section hero-section">
@@ -174,9 +236,11 @@ function Hero() {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.12 }} className="code-panel">
-          <div className="window-dots"><span /><span /><span /></div>
-          <pre>{`@RestController
+        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.12 }} className="hero-side">
+          <ProfileCarousel />
+          <div className="code-panel compact-code">
+            <div className="window-dots"><span /><span /><span /></div>
+            <pre>{`@RestController
 @RequestMapping("/api/projects")
 class ProjectController {
 
@@ -191,6 +255,7 @@ class ProjectController {
     );
   }
 }`}</pre>
+          </div>
         </motion.div>
       </div>
 
