@@ -292,6 +292,18 @@ button {
 
 .code-panel {
   overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.code-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.code-panel pre {
+  overflow: hidden;
+  margin: 0;
+  padding: 0.85rem;
 }
 
 .hero-side {
@@ -390,6 +402,7 @@ button {
 
 .compact-code pre {
   max-height: 17.5rem;
+  overflow: hidden;
 }
 
 .window-dots,

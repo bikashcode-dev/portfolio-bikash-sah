@@ -25,7 +25,7 @@ const profile = {
   phone: '9771966891',
   github: 'https://github.com/bikashcode-dev',
   linkedin: 'https://www.linkedin.com/in/-bikash/',
-  resumeFit: 'https://astounding-stardust-efd692.netlify.app/'
+  resumeFit: 'https://ai-resume-builder-cv-match.netlify.app/'
 }
 
 const navItems = [
@@ -41,7 +41,7 @@ const skillGroups = [
   { title: 'Spring Backend', icon: Server, value: 86, items: ['Spring Boot', 'Spring MVC', 'Spring Security', 'REST APIs', 'JWT Auth', 'OTP Flow'] },
   { title: 'Web UI', icon: Code2, value: 70, items: ['HTML', 'CSS', 'JavaScript', 'React.js', 'API Integration'] },
   { title: 'Databases', icon: Database, value: 76, items: ['MySQL', 'MongoDB', 'Schema Design', 'Query Basics'] },
-  { title: 'Tools & Testing', icon: Wrench, value: 78, items: ['Git', 'GitHub', 'Maven', 'Postman', 'JUnit', 'SonarQube', 'VS Code', 'Render', 'Netlify'] }
+  { title: 'Tools & Testing', icon: Wrench, value: 78, items: ['Git', 'GitHub', 'Maven', 'Postman', 'JUnit', 'SonarQube', 'VS Code','Intellij', 'Render', 'Netlify'] }
 ]
 
 const projects = [
@@ -54,7 +54,7 @@ const projects = [
     stack: ['Spring Boot', 'Spring Security', 'REST APIs', 'JWT', 'MongoDB', 'Render'],
     liveUrl: '',
     githubUrl: profile.github,
-    videoId: ''
+    videoId: 'mN_ysDM_SqE'
   },
   {
     name: 'ResumeFit AI',
@@ -70,7 +70,6 @@ const projects = [
 ]
 
 const techNotes = ['Java', 'Spring Boot', 'JWT', 'MongoDB', 'REST', 'React']
-const profileImages = ['/profile-1.jpg', '/profile-2.jpg', '/profile-3.jpg']
 
 function useActiveSection() {
   const [active, setActive] = useState('home')
@@ -150,67 +149,6 @@ function TypingLine() {
   )
 }
 
-function ProfileCarousel() {
-  const [active, setActive] = useState(0)
-  const [failedImages, setFailedImages] = useState([])
-  const visibleImages = profileImages.filter((image) => !failedImages.includes(image))
-
-  useEffect(() => {
-    if (visibleImages.length < 2) return undefined
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % visibleImages.length)
-    }, 3200)
-    return () => window.clearInterval(timer)
-  }, [visibleImages.length])
-
-  function markFailed(image) {
-    setFailedImages((current) => (current.includes(image) ? current : [...current, image]))
-    setActive(0)
-  }
-
-  return (
-    <div className="profile-card">
-      <div className="profile-image-frame">
-        {visibleImages.length > 0 ? (
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={visibleImages[active] || visibleImages[0]}
-              src={visibleImages[active] || visibleImages[0]}
-              alt="Bikash Sah"
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.55 }}
-              onError={() => markFailed(visibleImages[active])}
-            />
-          </AnimatePresence>
-        ) : (
-          <div className="profile-fallback">
-            <span>BS</span>
-          </div>
-        )}
-      </div>
-      <div className="profile-meta">
-        <div>
-          <strong>Bikash Sah</strong>
-          <span>Java Backend Developer</span>
-        </div>
-        <div className="profile-dots" aria-hidden="true">
-          {(visibleImages.length > 0 ? visibleImages : profileImages).map((image, index) => (
-            <button
-              key={image}
-              className={index === active ? 'active' : ''}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-label={`Show profile image ${index + 1}`}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function Hero() {
   return (
     <section id="home" className="section hero-section">
@@ -237,7 +175,6 @@ function Hero() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.12 }} className="hero-side">
-          <ProfileCarousel />
           <div className="code-panel compact-code">
             <div className="window-dots"><span /><span /><span /></div>
             <pre>{`@RestController
@@ -247,10 +184,9 @@ class ProjectController {
   @GetMapping("/bikash")
   DeveloperProfile profile() {
     return DeveloperProfile.of(
-      "Java",
-      "Spring Boot",
-      "MongoDB",
-      "JWT",
+      "Java", "Spring Boot",
+      "MySql","JDBC",
+      "JWT","Junit-Testing",
       "REST APIs"
     );
   }
@@ -315,7 +251,7 @@ function Skills() {
   return (
     <section id="skills" className="section">
       <SectionTitle eyebrow="Skills" title="Tools I use in project work">
-        A practical view of the stack I have used while building APIs, auth flows, database features, and deployed web apps.
+        A practical view of the stack I have used while building APIs, auth flows, database features, AI integration, and deployed web apps.
       </SectionTitle>
       <div className="skills-grid">
         {skillGroups.map((group, index) => {
@@ -332,7 +268,6 @@ function Skills() {
               <div className="skill-head">
                 <span><Icon size={18} /></span>
                 <h3>{group.title}</h3>
-                <strong>{group.value}%</strong>
               </div>
               <div className="progress"><span style={{ width: `${group.value}%` }} /></div>
               <div className="tag-wrap">
@@ -363,7 +298,7 @@ function VideoModal({ project, onClose }) {
             <div className="video-empty">
               <Play size={42} />
               <h3>{project.name} demo video</h3>
-              <p>Add the YouTube video ID in `src/main.jsx` to play the demo here.</p>
+              <p>Add the YouTube vedio  `src/main.jsx` to play the demo here.</p>
             </div>
           )}
         </div>
@@ -404,7 +339,7 @@ function ProjectCard({ project, index, onVideo }) {
             </a>
           ) : (
             <a className="btn btn-small btn-primary" href="#contact">
-              Request Demo
+              System Arcture
             </a>
           )}
           <button className="btn btn-small youtube-btn" type="button" onClick={() => onVideo(project)}>
@@ -461,7 +396,7 @@ function ExperienceEducation() {
         <div className="education-box">
           <strong>Tula's Institute, Dehradun</strong>
           <span><GraduationCap size={16} /> 2023 - 2026</span>
-          <span><MapPin size={16} /> Dehradun</span>
+          <span><MapPin size={16} /> Dehradun Uttrakhand</span>
           <span>CGPA: 7.1/10</span>
         </div>
       </motion.div>
@@ -473,7 +408,7 @@ function GithubSection() {
   const cards = [
     ['Repository profile', 'Project code, practice work, and ongoing updates.'],
     ['Main focus', 'Java, Spring Boot, REST APIs, React integration.'],
-    ['Project habit', 'Small improvements, testing, deployment, and documentation.']
+    ['Project habit', 'improvements, testing, deployment, and documentation,Problem solving']
   ]
 
   return (
@@ -515,7 +450,7 @@ function Contact() {
   return (
     <section id="contact" className="section section-band">
       <SectionTitle eyebrow="Contact" title="Let’s talk about Java backend work">
-        Direct contact details are included so a recruiter can reach out without searching.
+        Direct contact .
       </SectionTitle>
       <div className="contact-layout">
         <motion.form className="contact-form" onSubmit={handleSubmit} initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -530,7 +465,7 @@ function Contact() {
           <a href={`tel:${profile.phone}`}><Phone size={17} /> {profile.phone}</a>
           <a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={17} /> GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness size={17} /> LinkedIn</a>
-          <p>Available for Java backend, Spring Boot, and full stack project roles.</p>
+          <p>Open to Java Backend, Spring Boot, REST API, and Entry-Level Full Stack Developer opportunities..</p>
         </motion.div>
       </div>
       <AnimatePresence>
