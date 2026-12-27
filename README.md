@@ -1,38 +1,38 @@
-# BIKASH EXPRESS — Immersive Developer Portfolio
+# Bikash Sah — Developer Portfolio
 
-An interactive railway journey through the work, skills and career profile of Bikash Sah.
+A distinctive, editorial-style portfolio for Bikash Sah, Java Backend Developer. The experience uses a custom illustrated developer workspace, scroll-led storytelling, a responsive skills toolbox and a filterable project playground.
 
 ## Experience
-- Cinematic railway arrival screen and board-the-train interaction
-- Procedural 3D railway environment built with Three.js and React Three Fiber
-- Mouse-wheel, keyboard-arrow and clickable station navigation
-- Developer identity, technical skills, project yard, resume and contact stops
-- Optional visitor-controlled onboard soundtrack
-- Responsive layout and reduced-motion support
+- Custom illustrated hero scene and personal introduction
+- About section focused on backend engineering and problem-solving
+- Skills grouped honestly into foundations, working tools and current learning
+- Filterable project showcase with custom visual artwork and direct repository/demo links
+- Responsive navigation, motion transitions and reduced-motion support
+- Direct email, GitHub and LinkedIn contact links
 
 ## Stack
-React 19, TypeScript, Vite, Three.js, React Three Fiber, Drei, Framer Motion, Howler and Lucide.
+React 19, TypeScript, Vite, Framer Motion and Lucide.
 
 ## Run locally
-```bash
+\`\`\`bash
 npm install
 npm run dev
-```
+\`\`\`
 
 ## Production build
-```bash
+\`\`\`bash
 npm run build
 npm run preview
-```
+\`\`\`
 
-## Personal assets to add before deployment
-1. Add the latest resume PDF at `public/Bikash_Sah_Resume.pdf`.
-2. Add an owned/licensed soundtrack at `public/audio/railway-ambience.mp3`.
-3. Replace the procedural 3D placeholders with optimized GLB models and animations for a realistic train, station, person, mountains, river and bridge.
-4. Verify project demo URLs and contact details.
+## Before publishing
+1. Add the current resume PDF at \`public/Bikash_Sah_Resume.pdf\` so the Resume link works.
+2. Verify each project repository and demo URL.
+3. Test the site on a real mobile device and check keyboard navigation.
+4. Confirm all project descriptions and statuses reflect the current state of each project.
 
 ## Deployment
-Netlify, Vercel or Render static hosting. Build command: `npm run build`; output directory: `dist`.
-
-## Current prototype scope
-The first playable version uses procedural 3D geometry. It establishes the journey, interactions and portfolio content; it is not yet a photorealistic asset production. The scene is structured for a later Blender/GLB asset pass.
+For Render Static Site:
+- Build command: \`npm install && npm run build\`
+- Publish directory: \`dist\`
+- Branch: \`immersive-railway-portfolio\`
