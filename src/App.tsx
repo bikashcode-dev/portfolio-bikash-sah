@@ -1,131 +1,307 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Howl } from 'howler'
-import { ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Github, Linkedin, Mail, MapPin, Menu, Music2, Pause, Route, Volume2, VolumeX, X } from 'lucide-react'
-import StationScene from './StationScene'
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail,
+  Menu, X, Code2, Database, Layers3, Sparkles, Terminal, Cpu,
+  Braces, ExternalLink
+} from "lucide-react";
 
 const profile = {
-  name: 'Bikash Sah',
-  role: 'Java Backend Developer',
-  email: 'bikashcod@gmail.com',
-  github: 'https://github.com/bikashcode-dev',
-  linkedin: 'https://www.linkedin.com/in/-bikash/',
-  resume: '/Bikash_Sah_Resume.pdf'
-}
-const stations = [
-  { id:'arrival', number:'00', name:'Arrival', short:'Welcome aboard', title:'Every journey starts somewhere.', kicker:'PLATFORM 01 · THE NEXT STOP IS YOURS' },
-  { id:'identity', number:'01', name:'The Developer', short:'Meet the engineer', title:'I build backend systems that move ideas forward.', kicker:'PASSENGER PROFILE' },
-  { id:'skills', number:'02', name:'Tech Depot', short:'Tools & technologies', title:'The tools behind the journey.', kicker:'TECHNICAL SKILLS' },
-  { id:'projects', number:'03', name:'Project Yard', short:'Selected engineering work', title:'Built, tested and improved through projects.', kicker:'PROJECT SHOWCASE' },
-  { id:'landscape', number:'04', name:'The Route', short:'How I think & build', title:'Good engineering is a journey of continuous improvement.', kicker:'ENGINEERING MINDSET' },
-  { id:'resume', number:'05', name:'Career Terminal', short:'Resume & profiles', title:'Everything a recruiter needs, one stop away.', kicker:'CAREER DOCUMENTS' },
-  { id:'contact', number:'06', name:'Destination', short:'Let’s connect', title:'Let’s build something useful together.', kicker:'FINAL DESTINATION' }
-]
-const skillGroups = [
-  { title:'Backend engineering', items:['Java','Java 8','Spring Boot','Spring MVC','Spring Security','REST APIs','JDBC','JPA / Hibernate'] },
-  { title:'Data & messaging', items:['MySQL','PostgreSQL','MongoDB','Kafka','SQL'] },
-  { title:'Tools & quality', items:['Git','GitHub','Maven','Postman','JUnit','SonarQube','IntelliJ IDEA'] },
-  { title:'Frontend integration', items:['HTML','CSS','JavaScript','React','API integration'] }
-]
+  name: "Bikash Sah",
+  role: "Java Backend Developer",
+  email: "bikashcod@gmail.com",
+  github: "https://github.com/bikashcode-dev",
+  linkedin: "https://www.linkedin.com/in/-bikash/",
+  resume: "/Bikash_Sah_Resume.pdf"
+};
+
 const projects = [
-  { code:'P-01', name:'InsightIQ', type:'Universal CSV Analytics Platform', status:'IN DEVELOPMENT', summary:'A data analysis product designed to accept different CSV datasets, process data through a Python analytics layer and turn results into interactive insights.', stack:['Spring Boot','Python','Pandas','Plotly','Streamlit','MySQL'], links:[['Backend','https://github.com/bikashcode-dev/InsightIq-Application-Backend'],['Python analytics','https://github.com/bikashcode-dev/InsightIq-Application-Python']] },
-  { code:'P-02', name:'Home Energy Tracking', type:'IoT & Event-Driven Monitoring', status:'IN DEVELOPMENT', summary:'An event-driven architecture concept for ingesting energy usage from connected devices, processing events through Kafka and powering usage insights and alerts.', stack:['Java','Spring Boot','Kafka','TimescaleDB','InfluxDB','Redis'], links:[['GitHub repository','https://github.com/bikashcode-dev/home-energy-tracker-iot']] },
-  { code:'P-03', name:'QuickMail AI', type:'AI Email Assistant', status:'PROJECT', summary:'An email assistant with OTP-based sign-in, a Spring Boot backend, MongoDB persistence and multiple AI-provider fallback support for drafting and rewriting email responses.', stack:['Spring Boot','Spring Security','MongoDB','REST APIs','React','Chrome Extension'], links:[['Backend','https://github.com/bikashcode-dev/quickmail-AI-backend'],['Frontend','https://github.com/bikashcode-dev/quickmail-AI-frontend'],['Backend demo','https://quickmail-8wpj.onrender.com']] },
-  { code:'P-04', name:'ResumeFit AI', type:'Resume & Job Description Matching', status:'PROJECT', summary:'A resume analysis workflow that compares a resume with a job description, identifies matching and missing skills, and suggests improvements with document processing.', stack:['React','Vite','Spring Boot','REST APIs','DOCX','PDF'], links:[['Backend','https://github.com/bikashcode-dev/ResumeFit-Backend'],['Frontend','https://github.com/bikashcode-dev/ResumeFit-fronted'],['Live app','https://ai-resume-builder-cv-match.netlify.app/']] },
-  { code:'P-05', name:'Acadify LMS', type:'Learning Management System', status:'PROJECT', summary:'A learning platform project with separate backend and frontend repositories.', stack:['Backend development','Frontend integration'], links:[['Backend','https://github.com/bikashcode-dev/Acadify-lms-backend'],['Frontend','https://github.com/bikashcode-dev/Acadify-lms-frotend']] },
-  { code:'P-06', name:'Railway Ticket Booking', type:'Java Console Application', status:'PROJECT', summary:'A Java-based console application exploring the core flow of a railway ticket booking system.', stack:['Java','OOP','Console application'], links:[['GitHub repository','https://github.com/bikashcode-dev/Railway-Ticket-Booking-conasol-application']] }
-]
+  {
+    id: "insightiq", number: "01", name: "InsightIQ",
+    category: "Data", kind: "Universal CSV analytics platform",
+    description: "An analytics workspace designed to accept different CSV datasets, process them through a Python data layer, and turn raw rows into useful visual insights.",
+    stack: ["Spring Boot", "Python", "Pandas", "Plotly", "Streamlit"],
+    status: "IN DEVELOPMENT", art: "insight",
+    links: [
+      { label: "Backend", url: "https://github.com/bikashcode-dev/InsightIq-Application-Backend" },
+      { label: "Analytics", url: "https://github.com/bikashcode-dev/InsightIq-Application-Python" }
+    ]
+  },
+  {
+    id: "energy", number: "02", name: "Home Energy Tracker",
+    category: "Backend", kind: "IoT · Event-driven architecture",
+    description: "A backend architecture exploration for ingesting device usage events, processing streams with Kafka, and powering monitoring and alert workflows.",
+    stack: ["Java", "Spring Boot", "Kafka", "TimescaleDB", "InfluxDB"],
+    status: "IN DEVELOPMENT", art: "energy",
+    links: [{ label: "GitHub repository", url: "https://github.com/bikashcode-dev/home-energy-tracker-iot" }]
+  },
+  {
+    id: "quickmail", number: "03", name: "QuickMail AI",
+    category: "AI", kind: "AI-powered email assistant",
+    description: "A Chrome extension backed by Spring Boot, OTP sign-in, MongoDB, and multiple AI-provider fallbacks to help draft and rewrite email replies.",
+    stack: ["Spring Boot", "Spring Security", "MongoDB", "REST API", "Chrome Extension"],
+    status: "BUILT", art: "mail",
+    links: [
+      { label: "Backend", url: "https://github.com/bikashcode-dev/quickmail-AI-backend" },
+      { label: "Frontend", url: "https://github.com/bikashcode-dev/quickmail-AI-frontend" },
+      { label: "Live backend", url: "https://quickmail-8wpj.onrender.com" }
+    ]
+  },
+  {
+    id: "resumefit", number: "04", name: "ResumeFit AI",
+    category: "AI", kind: "Resume · Job description matching",
+    description: "A resume analysis workflow that compares a resume with a job description, highlights matching and missing skills, and suggests focused improvements.",
+    stack: ["React", "Vite", "Spring Boot", "REST API", "DOCX", "PDF"],
+    status: "BUILT", art: "resume",
+    links: [
+      { label: "Backend", url: "https://github.com/bikashcode-dev/ResumeFit-Backend" },
+      { label: "Frontend", url: "https://github.com/bikashcode-dev/ResumeFit-fronted" },
+      { label: "Live app", url: "https://ai-resume-builder-cv-match.netlify.app/" }
+    ]
+  },
+  {
+    id: "acadify", number: "05", name: "Acadify LMS",
+    category: "Backend", kind: "Learning management system",
+    description: "A learning-platform project with separate backend and frontend codebases.",
+    stack: ["Java", "Backend development", "Frontend integration"],
+    status: "PROJECT", art: "acadify",
+    links: [
+      { label: "Backend", url: "https://github.com/bikashcode-dev/Acadify-lms-backend" },
+      { label: "Frontend", url: "https://github.com/bikashcode-dev/Acadify-lms-frotend" }
+    ]
+  },
+  {
+    id: "railway", number: "06", name: "Railway Ticket Booking",
+    category: "Backend", kind: "Java console application",
+    description: "A Java console project exploring the core flow of a railway ticket booking system and object-oriented programming.",
+    stack: ["Java", "OOP", "Console application"],
+    status: "PROJECT", art: "railway",
+    links: [{ label: "GitHub repository", url: "https://github.com/bikashcode-dev/Railway-Ticket-Booking-conasol-application" }]
+  }
+];
+
+const filters = ["All", "Backend", "AI", "Data"];
+
+const skillGroups = [
+  {
+    icon: Code2, title: "Backend foundations", note: "Core focus",
+    skills: ["Java", "Java 8", "Spring Boot", "Spring MVC", "REST APIs", "JDBC"]
+  },
+  {
+    icon: Database, title: "Data & persistence", note: "Building with data",
+    skills: ["SQL", "MySQL", "MongoDB", "JPA / Hibernate"]
+  },
+  {
+    icon: Layers3, title: "Security & quality", note: "Application essentials",
+    skills: ["Spring Security", "JUnit", "Maven", "Postman", "Git", "GitHub"]
+  },
+  {
+    icon: Cpu, title: "Currently exploring", note: "Learning in progress",
+    skills: ["Kafka", "Microservices", "Advanced system design"]
+  }
+];
+
+function HeroArtwork() {
+  return (
+    <div className="hero-artwork" aria-label="Illustration of a developer's creative workspace" role="img">
+      <div className="art-sun" />
+      <div className="art-orbit orbit-one" />
+      <div className="art-orbit orbit-two" />
+      <div className="art-star star-one">✳</div>
+      <div className="art-star star-two">✦</div>
+      <div className="art-label label-top">IDEAS IN / PRODUCTS OUT</div>
+      <div className="art-window">
+        <div className="window-bar"><i /><i /><i /><span>backend.java</span></div>
+        <div className="code-lines">
+          <span className="code-muted">01</span><b>public class</b> <em>Builder</em> {"{"}
+          <span className="code-muted">02</span><strong>  String</strong> focus = <i>"backend"</i>;
+          <span className="code-muted">03</span><strong>  void</strong> build() {"{"}
+          <span className="code-muted">04</span>    shipUsefulThings();
+          <span className="code-muted">05</span>  {"}"}
+          <span className="code-muted">06</span>{"}"}
+        </div>
+      </div>
+      <div className="art-server">
+        <div className="server-top" />
+        <div className="server-face"><span /><span /><span /></div>
+        <div className="server-face lower"><span /><span /><span /></div>
+      </div>
+      <div className="art-plant"><i /><i /><i /><b /></div>
+      <div className="art-capsule"><span>BS</span><small>BUILD / SHIP</small></div>
+      <div className="art-ground" />
+      <div className="art-label label-bottom">A LITTLE CURIOSITY GOES A LONG WAY ↗</div>
+    </div>
+  );
+}
+
+function ProjectArtwork({ art }: { art: string }) {
+  return (
+    <div className={"project-art project-art-" + art}>
+      <div className="art-grid" />
+      {art === "insight" && <><div className="chart-bars"><i /><i /><i /><i /><i /><i /></div><div className="chart-card"><span>DATA / 001</span><b>↗ 24.8%</b><small>INSIGHT FOUND</small></div><div className="art-orb" /></>}
+      {art === "energy" && <><div className="energy-ring ring-a" /><div className="energy-ring ring-b" /><div className="energy-core"><Cpu size={34} /></div><div className="energy-node node-a" /><div className="energy-node node-b" /><div className="energy-node node-c" /></>}
+      {art === "mail" && <><div className="mail-paper"><span /><span /><span /><b>↗</b></div><div className="mail-bubble"><Sparkles size={20} /></div></>}
+      {art === "resume" && <><div className="resume-sheet"><b>CV.</b><i /><i /><i /><i /><span>AI MATCH</span></div><div className="resume-check">✓</div></>}
+      {art === "acadify" && <><div className="book book-back" /><div className="book book-front"><span>LEARN</span><b>01</b></div><div className="acad-star">✳</div></>}
+      {art === "railway" && <><div className="rail-track"><i /><i /><i /><i /><i /></div><div className="rail-train"><span /><span /><span /></div><div className="rail-signal">GO</div></>}
+      <span className="project-art-index">B / {art.toUpperCase()}</span>
+    </div>
+  );
+}
 
 export default function App() {
-  const [started,setStarted] = useState(false)
-  const [stationIndex,setStationIndex] = useState(0)
-  const [menuOpen,setMenuOpen] = useState(false)
-  const [musicOn,setMusicOn] = useState(false)
-  const [volume,setVolume] = useState(0.28)
-  const [toast,setToast] = useState('')
-  const audioRef = useRef<Howl|null>(null)
-  const wheelLock = useRef(false)
-  const current = stations[stationIndex]
-  const progress = stationIndex / (stations.length - 1)
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [surprise, setSurprise] = useState<string | null>(null);
 
-  useEffect(() => {
-    const sound = new Howl({ src:['/audio/railway-ambience.mp3'], html5:true, loop:true, volume })
-    audioRef.current = sound
-    return () => { sound.unload(); audioRef.current = null }
-  }, [])
-  useEffect(() => { audioRef.current?.volume(volume) }, [volume])
+  const visibleProjects = useMemo(
+    () => projects.filter((project) => activeFilter === "All" || project.category === activeFilter),
+    [activeFilter]
+  );
+  const surpriseProject = projects.find((project) => project.id === surprise);
 
-  const goTo = useCallback((index:number) => {
-    const nextIndex = Math.max(0,Math.min(stations.length - 1,index))
-    setStationIndex(nextIndex)
-    if (nextIndex > 0) setStarted(true)
-    setMenuOpen(false)
-  }, [])
-  const next = useCallback(() => goTo(stationIndex + 1),[goTo,stationIndex])
-  const previous = useCallback(() => goTo(stationIndex - 1),[goTo,stationIndex])
+  const pickSurprise = () => {
+    const currentIndex = projects.findIndex((project) => project.id === surprise);
+    const nextProject = projects[(currentIndex + 2) % projects.length];
+    setSurprise(nextProject.id);
+    setActiveFilter("All");
+    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+  };
 
-  useEffect(() => {
-    if (!started) return
-    let resetTimer:number|undefined
-    const onWheel = (event:WheelEvent) => {
-      event.preventDefault()
-      if (wheelLock.current || Math.abs(event.deltaY) < 8) return
-      wheelLock.current = true
-      if (event.deltaY > 0) next(); else previous()
-      resetTimer = window.setTimeout(() => { wheelLock.current = false },950)
-    }
-    const onKey = (event:KeyboardEvent) => {
-      if (['ArrowDown','PageDown',' '].includes(event.key)) { event.preventDefault(); next() }
-      if (['ArrowUp','PageUp'].includes(event.key)) { event.preventDefault(); previous() }
-      if (event.key === 'Escape') setMenuOpen(false)
-    }
-    window.addEventListener('wheel',onWheel,{passive:false})
-    window.addEventListener('keydown',onKey)
-    return () => { window.removeEventListener('wheel',onWheel); window.removeEventListener('keydown',onKey); if(resetTimer) window.clearTimeout(resetTimer) }
-  },[started,next,previous])
+  return (
+    <main className="portfolio">
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="Bikash Sah home">
+          <span className="brand-mark">b.</span><span>BIKASH SAH<span className="brand-dot">®</span></span>
+        </a>
+        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#stack" onClick={() => setMenuOpen(false)}>Stack</a>
+          <a href="#work" onClick={() => setMenuOpen(false)}>Projects <span>06</span></a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        </nav>
+        <a className="header-cta" href={"mailto:" + profile.email}>Let's talk <ArrowUpRight size={15} /></a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+      </header>
 
-  const toggleMusic = () => {
-    if (!audioRef.current) return
-    if (musicOn) { audioRef.current.pause(); setMusicOn(false); return }
-    audioRef.current.play(); setMusicOn(true)
-    setToast('Add your own MP3 at public/audio/railway-ambience.mp3 to enable the soundtrack.')
-  }
-  const begin = () => { setStarted(true); setStationIndex(1) }
-  const stationDots = useMemo(() => stations.map((station,i) => ({...station,active:i===stationIndex})),[stationIndex])
+      <section className="hero section-wrap" id="home">
+        <div className="hero-copy">
+          <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
+            <span className="availability-dot" /> OPEN TO OPPORTUNITIES <span className="availability-divider">/</span> DELHI NCR · REMOTE
+          </motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .08 }}>
+            I build the<br /><span>systems</span> behind<br />the screen<span className="hero-period">.</span>
+          </motion.h1>
+          <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .2 }}>
+            Hey, I'm <strong>Bikash</strong> — a Java Backend Developer turning ideas into useful products with clean APIs, thoughtful data flows and a little curiosity.
+          </motion.p>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .3 }}>
+            <a className="button button-dark" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+            <a className="text-action" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub profile <ArrowUpRight size={14} /></a>
+          </motion.div>
+          <div className="hero-footnote"><span>JAVA</span><i /> <span>SPRING BOOT</span><i /> <span>REST API</span><i /> <span>SQL</span></div>
+        </div>
+        <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94, rotate: 1 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .9, delay: .15 }}>
+          <HeroArtwork />
+        </motion.div>
+        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
+        <div className="hero-index">PORTFOLIO / 2026</div>
+      </section>
 
-  return <main className="experience-shell">
-    <div className="scene-layer"><StationScene progress={progress}/></div><div className="scene-vignette"/>
-    <header className="topbar">
-      <a className="wordmark" href="#arrival" onClick={e=>{e.preventDefault();setStarted(false);setStationIndex(0)}}><span className="wordmark-mark">BX</span><span>BIKASH <b>EXPRESS</b></span></a>
-      <div className="topbar-center"><span className="live-dot"/> INTERACTIVE DEVELOPER PORTFOLIO <span className="topbar-divider">/</span> INDIA</div>
-      <div className="topbar-actions"><button className="icon-button" onClick={toggleMusic} aria-label="Toggle music">{musicOn?<Pause size={16}/>:<Music2 size={16}/>}</button><button className="icon-button" onClick={()=>setMenuOpen(true)} aria-label="Open station directory"><Menu size={18}/></button></div>
-    </header>
-    <div className="scene-hud"><div className="hud-line"><span>ROUTE 001</span><span>DELHI · INDIA</span></div><div className="hud-coordinates"><span>BX / 0{stationIndex+1}</span><span>{String(Math.round(progress*100)).padStart(2,'0')}% JOURNEY</span></div><div className="hud-progress"><span style={{width:(progress*100)+'%'}}/></div></div>
+      <div className="ticker" aria-label="Technologies">
+        <div className="ticker-track">
+          {["JAVA", "SPRING BOOT", "REST APIS", "SQL", "MONGODB", "SPRING SECURITY", "GIT & GITHUB", "JAVA", "SPRING BOOT", "REST APIS", "SQL", "MONGODB", "SPRING SECURITY", "GIT & GITHUB"].map((item, index) => <span key={item + index}>{item}<b>✳</b></span>)}
+        </div>
+      </div>
 
-    {!started ? <section className="arrival-screen">
-      <motion.div className="arrival-copy" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{duration:1}}>
-        <p className="eyebrow"><span className="eyebrow-rule"/> PLATFORM 01 · THE NEXT STOP IS YOURS</p>
-        <h1>Every journey<br/><em>starts somewhere.</em></h1>
-        <p className="arrival-description">Step into my world of backend engineering, products and ideas. Take a seat — I’ll show you what I’ve been building.</p>
-        <button className="board-button" onClick={begin}><span>ENTER THE JOURNEY</span><ArrowRight size={18}/></button>
-        <div className="arrival-foot"><span><MapPin size={13}/> NEW DELHI · INDIA</span><span>TRAIN NO. BX-001</span></div>
-      </motion.div>
-      <div className="arrival-side-note"><span>01</span><i/> SCROLL TO TRAVEL</div><div className="arrival-ticket"><span>ONE WAY</span><b>BIKASH<br/>EXPRESS</b><small>CAREER JOURNEY / 2026</small></div>
-    </section> : <AnimatePresence mode="wait"><motion.section key={current.id} className="station-content" initial={{opacity:0,y:24,filter:'blur(8px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} exit={{opacity:0,y:-16,filter:'blur(5px)'}} transition={{duration:.65,ease:[.22,1,.36,1]}}>
-      <div className="station-heading"><p className="eyebrow"><span className="eyebrow-rule"/>{current.kicker}</p><div className="station-number">{current.number} <span>/ 06</span></div><h1>{current.title}</h1></div>
-      {current.id==='identity' && <div className="identity-panel glass-panel"><div className="identity-monogram">BS<span>•</span></div><div><p className="eyebrow">PASSENGER / SOFTWARE ENGINEER</p><h2>{profile.name}</h2><p className="identity-role">{profile.role}</p><p className="panel-copy">I build Java and Spring Boot applications, design REST APIs, work with databases and connect backend services to real product experiences. I enjoy understanding how systems work end to end.</p><div className="identity-meta"><span><MapPin size={14}/> India</span><span>Open to opportunities</span></div></div></div>}
-      {current.id==='skills' && <div className="skills-manifest">{skillGroups.map((group,i)=><article className="glass-panel skill-manifest-card" key={group.title}><div className="manifest-index">0{i+1}</div><h3>{group.title}</h3><div className="manifest-tags">{group.items.map(item=><span key={item}>{item}</span>)}</div></article>)}<p className="skills-note">Skills are presented by practical project use and current learning focus — not self-assigned percentage scores.</p></div>}
-      {current.id==='projects' && <div className="project-manifest">{projects.map(project=><article className="glass-panel project-manifest-card" key={project.code}><div className="project-card-top"><span>{project.code} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="manifest-tags">{project.stack.map(item=><span key={item}>{item}</span>)}</div><div className="project-links">{project.links.map(link=><a href={link[1]} key={link[1]} target="_blank" rel="noreferrer">{link[0]} <ArrowUpRight size={13}/></a>)}</div></article>)}</div>}
-      {current.id==='landscape' && <div className="landscape-panel glass-panel"><div className="landscape-orbit"><Route size={38}/><span>BUILD → TEST → LEARN → IMPROVE</span></div><div><h2>Engineering is more than writing code.</h2><p>I focus on understanding the problem, designing a clear API and data flow, testing edge cases, and making the system easier to maintain. I prefer explaining trade-offs honestly over listing tools I haven’t used in production.</p><div className="landscape-pill-row"><span>Problem solving</span><span>API design</span><span>Debugging</span><span>Continuous learning</span></div></div></div>}
-      {current.id==='resume' && <div className="resume-panel glass-panel"><div className="resume-stamp">CV<br/><span>2026</span></div><div><p className="eyebrow">DIGITAL CAREER FILE</p><h2>Bikash Sah — Java Backend Developer</h2><p className="panel-copy">A concise overview of my education, technical skills, projects and contact details.</p><div className="resume-actions"><a className="board-button" href={profile.resume} target="_blank" rel="noreferrer">OPEN RESUME <ArrowUpRight size={16}/></a><a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a><a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn</a></div><small className="resume-hint">Place your latest PDF at public/Bikash_Sah_Resume.pdf before publishing.</small></div></div>}
-      {current.id==='contact' && <div className="contact-panel glass-panel"><div><p className="eyebrow">NOW BOARDING / COLLABORATION</p><h2>Have a role or a problem worth solving?</h2><p className="panel-copy">I’m interested in Java Backend, Spring Boot and entry-level full-stack opportunities.</p><a className="board-button" href={'mailto:'+profile.email}>LET’S TALK <Mail size={16}/></a></div><div className="contact-links"><a href={'mailto:'+profile.email}><Mail size={17}/> {profile.email}</a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub profile</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn profile</a></div></div>}
-    </motion.section></AnimatePresence>}
+      <section className="about section-wrap section-space" id="about">
+        <div className="section-kicker"><span>01 / A LITTLE ABOUT ME</span><i /></div>
+        <div className="about-layout">
+          <h2>Curious by nature.<br /><em>Backend by choice.</em></h2>
+          <div className="about-copy">
+            <p className="about-lead">I enjoy understanding what happens behind the interface — how requests move, how data is stored, and how separate parts become one useful product.</p>
+            <p>My focus is Java and the Spring ecosystem. I build REST APIs, connect databases, work through authentication flows and learn by turning ideas into working projects. I care about readable code, practical problem-solving and understanding the trade-offs behind a design.</p>
+            <div className="about-signoff"><span>BASED IN INDIA</span><span>BUILDING WITH PURPOSE ↗</span></div>
+          </div>
+        </div>
+        <div className="about-stamp"><span>BS</span><small>BUILD<br />SOMETHING</small></div>
+      </section>
 
-    <aside className="station-rail" aria-label="Journey stations">{stationDots.map((station,i)=><button key={station.id} className={station.active?'station-dot active':'station-dot'} onClick={()=>goTo(i)} title={station.name} aria-label={'Go to '+station.name}><span>{station.number}</span></button>)}</aside>
-    <footer className="journey-footer"><div className="footer-station"><span className="footer-overline">CURRENT STATION</span><b>{started?current.name:'Platform 01'}</b><small>{started?current.short:'Welcome aboard'}</small></div><div className="journey-controls"><button className="control-button" onClick={previous} disabled={!started||stationIndex===0}><ArrowLeft size={17}/></button><div className="control-hint"><span>SCROLL / MOUSE WHEEL</span><small>OR USE ARROW KEYS TO TRAVEL</small></div><button className="control-button control-next" onClick={started?next:begin}><ArrowRight size={17}/></button></div><div className="footer-links"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><button onClick={toggleMusic} aria-label="Toggle soundtrack">{musicOn?<Volume2 size={17}/>:<VolumeX size={17}/>}</button></div></footer>
-    <AnimatePresence>{menuOpen&&<motion.div className="directory-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setMenuOpen(false)}><motion.aside className="directory-panel" initial={{x:40,opacity:0}} animate={{x:0,opacity:1}} exit={{x:40,opacity:0}} onClick={e=>e.stopPropagation()}><div className="directory-head"><div><p className="eyebrow">BIKASH EXPRESS / ROUTE MAP</p><h2>Choose your stop.</h2></div><button className="icon-button" onClick={()=>setMenuOpen(false)}><X size={18}/></button></div>{stations.map((station,i)=><button key={station.id} className="directory-stop" onClick={()=>goTo(i)}><span>{station.number}</span><div><b>{station.name}</b><small>{station.short}</small></div><ArrowUpRight size={16}/></button>)}</motion.aside></motion.div>}</AnimatePresence>
-    <div className="sound-control"><AudioLines size={14}/><span>{musicOn?'ONBOARD AUDIO':'SOUND OFF'}</span><input aria-label="Music volume" type="range" min="0" max="1" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></div>
-    <AnimatePresence>{toast&&<motion.div className="toast-message" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:12}}>{toast}<button onClick={()=>setToast('')}><X size={14}/></button></motion.div>}</AnimatePresence>
-    <div className="mobile-hint">↑ Swipe up to travel</div>
-  </main>
+      <section className="stack-section section-wrap section-space" id="stack">
+        <div className="section-kicker"><span>02 / THE TOOLBOX</span><i /></div>
+        <div className="section-heading-row">
+          <h2>The tools I use<br /><em>to make things work.</em></h2>
+          <p>Honest about what I know, what I use in projects, and what I'm learning next.</p>
+        </div>
+        <div className="skills-grid">
+          {skillGroups.map((group, index) => {
+            const Icon = group.icon;
+            return (
+              <motion.article className="skill-card" key={group.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .5, delay: index * .06 }}>
+                <div className="skill-card-top"><span>0{index + 1}</span><Icon size={21} strokeWidth={1.5} /></div>
+                <h3>{group.title}</h3><p>{group.note}</p>
+                <div className="skill-tags">{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="work-section section-wrap section-space" id="work">
+        <div className="section-kicker"><span>03 / SELECTED BUILDS</span><i /></div>
+        <div className="section-heading-row work-heading">
+          <h2>Things I've<br /><em>put into the world.</em></h2>
+          <div className="work-tools">
+            <p>Small experiments, practical builds and products in progress.</p>
+            <button className="surprise-button" onClick={pickSurprise}><Sparkles size={15} /> Pick one for me</button>
+          </div>
+        </div>
+        <div className="project-toolbar">
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {filters.map((filter) => <button key={filter} className={activeFilter === filter ? "filter active" : "filter"} onClick={() => setActiveFilter(filter)}>{filter}<span>{filter === "All" ? projects.length : projects.filter((project) => project.category === filter).length}</span></button>)}
+          </div>
+          <span className="project-count">SHOWING {String(visibleProjects.length).padStart(2, "0")} / 06</span>
+        </div>
+        <motion.div className="projects-grid" layout>
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project) => (
+              <motion.article className={surprise === project.id ? "project-card project-highlight" : "project-card"} key={project.id} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: .35 }}>
+                <ProjectArtwork art={project.art} />
+                <div className="project-card-body">
+                  <div className="project-meta"><span>{project.number} / {project.category.toUpperCase()}</span><span className="project-status">{project.status}</span></div>
+                  <h3>{project.name}</h3><p className="project-kind">{project.kind}</p>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                  <div className="project-card-links">
+                    {project.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={14} /></a>)}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+        {surpriseProject && <p className="surprise-note">THE MACHINE PICKED: <strong>{surpriseProject.name}</strong> — explore the build above.</p>}
+        <div className="work-footnote"><span>MORE BUILDS WILL FIND THEIR WAY HERE.</span><span>MADE WITH JAVA, CURIOSITY & COFFEE ✳</span></div>
+      </section>
+
+      <section className="contact-section section-wrap section-space" id="contact">
+        <div className="contact-topline"><span>04 / YOUR TURN</span><span>INDEPENDENTLY BUILT · ALWAYS LEARNING</span></div>
+        <div className="contact-main">
+          <div><p className="contact-eyebrow">HAVE SOMETHING INTERESTING IN MIND?</p><h2>Let's make<br /><em>it work.</em></h2></div>
+          <div className="contact-side"><p>Looking for a junior Java Backend / Full Stack opportunity, a good engineering problem, or a chance to build something useful together?</p><a className="button button-light" href={"mailto:" + profile.email}>Say hello <ArrowUpRight size={17} /></a></div>
+        </div>
+        <div className="contact-bottom">
+          <a className="contact-email" href={"mailto:" + profile.email}>{profile.email} <ArrowUpRight size={17} /></a>
+          <div className="social-links">
+            <a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
+            <a href={profile.resume} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Resume PDF</a>
+          </div>
+        </div>
+        <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">b.</span><span>BIKASH SAH<span className="brand-dot">®</span></span></a><span>DESIGNED TO FEEL LIKE ME. BUILT TO WORK.</span><a href="#home">BACK TO TOP ↑</a><span>© 2026 BIKASH SAH</span></footer>
+      </section>
+    </main>
+  );
 }
